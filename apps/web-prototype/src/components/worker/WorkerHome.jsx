@@ -1,4 +1,3 @@
-import React from 'react';
 import { Mic, HardDrive, UserCheck, ArrowRight, Play } from 'lucide-react';
 
 export default function WorkerHome({ onStart, onResume }) {
@@ -22,7 +21,7 @@ export default function WorkerHome({ onStart, onResume }) {
           <span className="underline decoration-blush decoration-8 underline-offset-4">on record.</span>
         </h1>
         <p className="text-[#817A91] text-base leading-relaxed mb-8 max-w-xl">
-          Show what you can do. Your assessor checks it. Works without internet.
+          Explore how practical skills can be assessed. Designed for offline-first use and human-controlled assessment.
         </p>
 
         {/* Action Buttons */}
@@ -31,7 +30,7 @@ export default function WorkerHome({ onStart, onResume }) {
             onClick={onStart}
             className="flex-1 py-4 px-6 rounded-2xl bg-blush hover:bg-blush-dark active:scale-[0.99] text-[#29243A] font-bold text-base flex items-center justify-center gap-3 shadow-md shadow-blush/20 transition-all cursor-pointer"
           >
-            <span>Start my assessment</span>
+            <span>Start demo assessment</span>
             <ArrowRight className="w-5 h-5" />
           </button>
 
@@ -40,7 +39,7 @@ export default function WorkerHome({ onStart, onResume }) {
             className="py-4 px-6 rounded-2xl bg-slate-100/80 hover:bg-slate-200/70 active:scale-[0.99] text-[#29243A] font-semibold text-sm border border-slate-200 flex items-center justify-center gap-2 transition-all cursor-pointer"
           >
             <Play className="w-4 h-4 text-[#29243A]" />
-            <span>Continue where I left off</span>
+            <span>Restart demo</span>
           </button>
         </div>
       </div>
@@ -55,7 +54,7 @@ export default function WorkerHome({ onStart, onResume }) {
           </div>
           <div>
             <div className="text-xs font-bold text-[#29243A]">Speak</div>
-            <div className="text-[11px] text-[#817A91]">No typing needed</div>
+            <div className="text-[11px] text-[#817A91]">Voice input planned</div>
           </div>
         </div>
 
@@ -66,7 +65,7 @@ export default function WorkerHome({ onStart, onResume }) {
           </div>
           <div>
             <div className="text-xs font-bold text-[#29243A]">Offline</div>
-            <div className="text-[11px] text-[#817A91]">Saved on phone</div>
+            <div className="text-[11px] text-[#817A91]">Local storage planned</div>
           </div>
         </div>
 
@@ -77,7 +76,7 @@ export default function WorkerHome({ onStart, onResume }) {
           </div>
           <div>
             <div className="text-xs font-bold text-[#29243A]">Human</div>
-            <div className="text-[11px] text-[#817A91]">Assessor decides</div>
+            <div className="text-[11px] text-[#817A91]">Assessor-led decisions</div>
           </div>
         </div>
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Camera, Video, AlertCircle, ArrowLeft, ArrowRight, ShieldCheck, CheckCircle2, RotateCcw } from 'lucide-react';
 
 export default function WorkerLiveCapture({ taskId = 1, onCaptureComplete, onBack }) {
@@ -44,12 +44,12 @@ export default function WorkerLiveCapture({ taskId = 1, onCaptureComplete, onBac
             <button onClick={onBack} className="p-1 hover:text-[#29243A] cursor-pointer">
               <ArrowLeft className="w-4 h-4" />
             </button>
-            <span className="font-semibold text-[#29243A]">Task {taskId} of 4 • Live Evidence Capture</span>
+            <span className="font-semibold text-[#29243A]">Task {taskId} of 4 • Demo Evidence Capture</span>
           </div>
 
           <div className="flex items-center gap-2">
             <span className="text-xs px-2.5 py-0.5 rounded-full bg-butter text-[#29243A] font-bold border border-butter-dark/50">
-              Offline Ready
+              Simulation Mode
             </span>
           </div>
         </div>
@@ -64,18 +64,18 @@ export default function WorkerLiveCapture({ taskId = 1, onCaptureComplete, onBac
             <div className="w-full flex items-center justify-between z-10">
               {/* Anti-Replay Challenge */}
               <div className="bg-black/70 backdrop-blur border border-white/20 px-3 py-1.5 rounded-full text-xs font-bold text-butter shadow-sm">
-                Say the word: <span className="underline decoration-butter">LAMP</span>
+                Sample challenge: <span className="underline decoration-butter">LAMP</span>
               </div>
 
               {/* Live recording indicator */}
               {isRecording ? (
                 <div className="flex items-center gap-2 bg-rose-500/90 text-white text-xs font-bold px-3 py-1 rounded-full animate-pulse">
                   <div className="w-2 h-2 rounded-full bg-white" />
-                  <span>REC {formatTime(seconds)}</span>
+                  <span>DEMO {formatTime(seconds)}</span>
                 </div>
               ) : (
                 <div className="text-xs text-slate-400 bg-slate-900/80 px-2.5 py-1 rounded-full border border-slate-800">
-                  Ready to capture
+                  Ready to simulate
                 </div>
               )}
             </div>
@@ -84,15 +84,15 @@ export default function WorkerLiveCapture({ taskId = 1, onCaptureComplete, onBac
             <div className="my-auto flex flex-col items-center justify-center text-center">
               <div className="w-48 h-32 border-2 border-dashed border-white/30 rounded-2xl flex flex-col items-center justify-center">
                 <Camera className="w-8 h-8 text-white/40 mb-1" />
-                <span className="text-[11px] text-white/50">Keep tools & hands inside frame</span>
+                <span className="text-[11px] text-white/50">Camera preview placeholder</span>
               </div>
             </div>
 
             {/* Live Quality Guidance Overlay */}
             <div className="w-full flex items-center justify-between z-10 bg-black/60 backdrop-blur border border-white/10 px-4 py-2 rounded-2xl text-[11px]">
-              <span className="text-emerald-400 font-semibold">● Light good</span>
-              <span className="text-emerald-400 font-semibold">● Steady</span>
-              <span className="text-butter font-semibold">● Move closer</span>
+              <span className="text-emerald-400 font-semibold">● Demo: Light good</span>
+              <span className="text-emerald-400 font-semibold">● Demo: Steady</span>
+              <span className="text-butter font-semibold">● Demo: Move closer</span>
             </div>
           </div>
 
@@ -104,9 +104,9 @@ export default function WorkerLiveCapture({ taskId = 1, onCaptureComplete, onBac
               <div className="flex items-start gap-2.5">
                 <AlertCircle className="w-4 h-4 text-[#29243A] shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-xs font-bold text-[#29243A]">Mandatory Safety Check</h4>
+                  <h4 className="text-xs font-bold text-[#29243A]">Illustrative Safety Reminder</h4>
                   <p className="text-[11px] text-[#29243A] mt-1 leading-relaxed">
-                    Wear insulated gloves and ensure power is isolated before touching any terminal screws.
+                    Do not perform live electrical work for this demo. Real assessments require qualified supervision and approved safety procedures.
                   </p>
                 </div>
               </div>
@@ -116,12 +116,12 @@ export default function WorkerLiveCapture({ taskId = 1, onCaptureComplete, onBac
             <div className="bg-[#FCFBFF] border border-slate-200/80 rounded-2xl p-4 shadow-2xs">
               <h4 className="text-xs font-bold text-[#29243A] mb-2 flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-mint-dark" />
-                Evidence Provenance
+                Planned Evidence Integrity
               </h4>
               <ul className="text-[11px] text-[#817A91] space-y-1.5 font-mono">
-                <li>• In-app capture lock (No gallery)</li>
-                <li>• Android Play Integrity attested</li>
-                <li>• SHA-256 local hash on record</li>
+                <li>• In-app evidence capture planned</li>
+                <li>• Device attestation planned</li>
+                <li>• SHA-256 evidence hashing planned</li>
               </ul>
             </div>
 
@@ -133,7 +133,7 @@ export default function WorkerLiveCapture({ taskId = 1, onCaptureComplete, onBac
                   className="w-full py-3.5 px-4 rounded-2xl font-bold text-sm bg-blush hover:bg-blush-dark text-[#29243A] shadow-md shadow-blush/20 active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Video className="w-4 h-4" />
-                  <span>Start Recording (Live)</span>
+                  <span>Simulate Recording</span>
                 </button>
               )}
 
@@ -143,7 +143,7 @@ export default function WorkerLiveCapture({ taskId = 1, onCaptureComplete, onBac
                   className="w-full py-3.5 px-4 rounded-2xl font-bold text-sm bg-rose-500 hover:bg-rose-600 text-white shadow-md active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <div className="w-3 h-3 bg-white rounded-sm" />
-                  <span>Stop & Save Clip</span>
+                  <span>Stop Simulation</span>
                 </button>
               )}
 
@@ -151,14 +151,14 @@ export default function WorkerLiveCapture({ taskId = 1, onCaptureComplete, onBac
                 <div className="space-y-2">
                   <div className="p-3 bg-mint/40 border border-mint rounded-2xl text-center">
                     <span className="text-xs font-bold text-[#29243A] flex items-center justify-center gap-1">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-700" /> Evidence Signed & Saved
+                      <CheckCircle2 className="w-4 h-4 text-emerald-700" /> Capture Simulation Complete
                     </span>
                   </div>
                   <button
                     onClick={handleStartRecording}
                     className="w-full py-2 rounded-xl text-xs font-semibold text-[#817A91] hover:text-[#29243A] flex items-center justify-center gap-1 cursor-pointer"
                   >
-                    <RotateCcw className="w-3.5 h-3.5" /> Retake clip
+                    <RotateCcw className="w-3.5 h-3.5" /> Repeat Simulation
                   </button>
                 </div>
               )}
@@ -187,7 +187,7 @@ export default function WorkerLiveCapture({ taskId = 1, onCaptureComplete, onBac
               : 'bg-slate-100 text-slate-400 cursor-not-allowed border border-slate-200'
           }`}
         >
-          <span>Complete Task & Continue</span>
+          <span>Continue Demo</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>

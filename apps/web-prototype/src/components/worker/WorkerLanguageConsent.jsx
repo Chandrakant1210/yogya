@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Volume2, CheckCircle2, ArrowRight, ArrowLeft } from 'lucide-react';
 
 const LANGUAGES = [
@@ -40,13 +40,13 @@ export default function WorkerLanguageConsent({
           
           {/* Pistachio Mint for Saved Status */}
           <span className="flex items-center gap-1.5 text-[#29243A] text-xs font-bold bg-mint/50 px-3 py-1 rounded-full border border-mint">
-            <CheckCircle2 className="w-3.5 h-3.5" /> Saved
+            <CheckCircle2 className="w-3.5 h-3.5" /> Demo Mode
           </span>
         </div>
 
         {/* Section: Choose Language */}
         <h2 className="text-2xl font-bold text-[#29243A] mb-1">Choose your language</h2>
-        <p className="text-xs text-[#817A91] mb-5">Select the language you feel most comfortable speaking in.</p>
+        <p className="text-xs text-[#817A91] mb-5">Select your preferred language. Full multilingual support is planned.</p>
         
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6">
           {LANGUAGES.map((lang) => {
@@ -72,7 +72,7 @@ export default function WorkerLanguageConsent({
         <div className="bg-[#FCFBFF] border border-slate-200/80 rounded-2xl p-5 mb-6 shadow-2xs">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-bold text-[#29243A] uppercase tracking-wider">
-              Your Consent
+              Sample Consent
             </span>
             <button
               onClick={handlePlayConsentAudio}
@@ -81,20 +81,20 @@ export default function WorkerLanguageConsent({
                   ? 'bg-lilac text-[#29243A] animate-pulse'
                   : 'bg-lilac/30 text-[#29243A] hover:bg-lilac/50 border border-lilac/60'
               }`}
-              title="Listen in your language"
+              title="Simulated audio playback"
             >
               <Volume2 className="w-3.5 h-3.5" />
-              <span>{isPlayingAudio ? 'Speaking in Hindi...' : 'Listen in Audio'}</span>
+              <span>{isPlayingAudio ? 'Simulating audio...' : 'Demo Audio'}</span>
             </button>
           </div>
 
           <p className="text-xs text-[#817A91] leading-relaxed mb-4">
-            We record your voice and work videos only to assess your skills. Your assessor and the agency can inspect them.
+            This demo illustrates consent for future voice and video evidence collection. Do not submit personal or sensitive information.
           </p>
 
           {/* Consent Switch with Blush Accent */}
           <div className="flex items-center justify-between pt-3 border-t border-slate-200/70">
-            <span className="text-sm font-semibold text-[#29243A]">I agree</span>
+            <span className="text-sm font-semibold text-[#29243A]">Demo consent</span>
             <button
               onClick={() => setConsentGiven(!consentGiven)}
               className={`w-12 h-6 flex items-center rounded-full p-1 transition-colors cursor-pointer ${
@@ -118,7 +118,7 @@ export default function WorkerLanguageConsent({
               : 'bg-slate-100 text-slate-400 cursor-not-allowed border border-slate-200'
           }`}
         >
-          <span>Agree and continue</span>
+          <span>Continue demo</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>

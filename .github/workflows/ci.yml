@@ -1,0 +1,46 @@
+name: Yogya Prototype CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: yogya-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web-prototype:
+    name: Prototype Lint and Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: apps/web-prototype/package-lock.json
+
+      - name: Install dependencies
+        run: npm run setup
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Build prototype
+        run: npm run build
+
+      - name: Audit dependencies
+        run: npm --prefix apps/web-prototype audit --audit-level=high

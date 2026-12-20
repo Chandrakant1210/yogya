@@ -1,0 +1,40 @@
+# Default text normalization
+* text=auto eol=lf
+
+# Windows command scripts
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary images
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+
+# Binary documents and archives
+*.pdf binary
+*.zip binary
+*.gz binary
+*.7z binary
+
+# Audio and video
+*.mp3 binary
+*.wav binary
+*.mp4 binary
+*.webm binary
+
+# Fonts
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+
+# AI model binaries
+*.onnx binary
+*.tflite binary
+*.safetensors binary
+*.pt binary
+*.pth binary
+*.gguf binary

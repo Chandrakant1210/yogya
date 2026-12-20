@@ -1,16 +1,15 @@
-import React, { useState } from 'react';
-import { User, CheckCircle2, Clock, AlertTriangle, ShieldAlert, ArrowRight, Filter, Search } from 'lucide-react';
+import { useState } from 'react';
+import { Clock, ArrowRight } from 'lucide-react';
 
-export default function AssessorQueue({ onSelectCandidate }) {
+export default function AssessorQueue({ onSelectCandidate, completionRecords = {} }) {
   const [activeTab, setActiveTab] = useState('All');
-  const [searchQuery, setSearchQuery] = useState('');
 
-  // Sample candidate dataset matching Section 11
+  // Illustrative candidate dataset - not connected to a backend
   const candidates = [
     {
       id: 'C-1042',
       name: 'Ramesh Kumar',
-      trade: 'Domestic Electrician (Level 4)',
+      trade: 'Domestic Electrician (Demo)',
       experience: '8 years',
       tasksCompleted: '4 of 4',
       status: 'Needs score',
@@ -21,10 +20,10 @@ export default function AssessorQueue({ onSelectCandidate }) {
     {
       id: 'C-0877',
       name: 'Suresh Patel',
-      trade: 'Domestic Electrician (Level 4)',
+      trade: 'Domestic Electrician (Demo)',
       experience: '6 years',
       tasksCompleted: '4 of 4',
-      status: 'Ready to sign',
+      status: 'Ready for demo review',
       statusColor: 'bg-mint text-[#29243A] border-mint-dark font-bold',
       time: '1h ago',
       urgent: false
@@ -32,7 +31,7 @@ export default function AssessorQueue({ onSelectCandidate }) {
     {
       id: 'C-0911',
       name: 'Anjali Verma',
-      trade: 'Domestic Electrician (Level 4)',
+      trade: 'Domestic Electrician (Demo)',
       experience: '5 years',
       tasksCompleted: '3 of 4',
       status: 'Retake asked',
@@ -43,7 +42,7 @@ export default function AssessorQueue({ onSelectCandidate }) {
     {
       id: 'C-0654',
       name: 'Mohammed Ali',
-      trade: 'Domestic Electrician (Level 4)',
+      trade: 'Domestic Electrician (Demo)',
       experience: '10 years',
       tasksCompleted: '4 of 4',
       status: 'Adjudication',
@@ -53,7 +52,23 @@ export default function AssessorQueue({ onSelectCandidate }) {
     },
   ];
 
-  const filteredCandidates = candidates.filter((c) => {
+  const updatedCandidates = candidates.map((candidate) => {
+    const record = completionRecords[candidate.id];
+
+    if (!record) return candidate;
+
+    return {
+      ...candidate,
+      status: 'Reviewed',
+      statusColor: 'bg-mint text-[#29243A] border-mint-dark font-bold',
+      urgent: false,
+      time: 'This session',
+      completionRecord: record,
+    };
+  });
+
+  const filteredCandidates = updatedCandidates.filter((c) => {
+    if (activeTab === 'Reviewed') return c.status === 'Reviewed';
     if (activeTab === 'Needs score') return c.status === 'Needs score';
     if (activeTab === 'Adjudicate') return c.status === 'Adjudication';
     return true;
@@ -66,19 +81,19 @@ export default function AssessorQueue({ onSelectCandidate }) {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-6 border-b border-slate-100 gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <h2 className="text-2xl font-bold text-[#29243A]">Review Queue</h2>
+            <h2 className="text-2xl font-bold text-[#29243A]">Demo Review Queue</h2>
             <span className="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 text-[#29243A] font-semibold border border-slate-200">
-              Agency A • Field Batch #12
+              Sample Batch #12
             </span>
           </div>
           <p className="text-xs text-[#817A91]">
-            Evidence packages synced from field workers ready for blind evaluation.
+            Illustrative candidate records for demonstrating blind-first assessment. No actual worker evidence has been received.
           </p>
         </div>
 
         {/* Filter Tabs */}
         <div className="flex items-center gap-1.5 bg-[#FCFBFF] p-1 rounded-2xl border border-slate-200/80">
-          {['All', 'Needs score', 'Adjudicate'].map((tab) => (
+          {['All', 'Needs score', 'Adjudicate', 'Reviewed'].map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
@@ -99,7 +114,7 @@ export default function AssessorQueue({ onSelectCandidate }) {
         {filteredCandidates.map((candidate) => (
           <div
             key={candidate.id}
-            onClick={() => onSelectCandidate(candidate)}
+            onClick={() => !candidate.completionRecord && onSelectCandidate(candidate)}
             className="py-4.5 px-3 rounded-2xl hover:bg-[#FCFBFF] transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 cursor-pointer"
           >
             <div className="flex items-start gap-4">
@@ -112,17 +127,30 @@ export default function AssessorQueue({ onSelectCandidate }) {
                   <span className="font-bold text-base text-[#29243A]">{candidate.name}</span>
                   <span className="text-xs font-mono text-[#817A91]">({candidate.id})</span>
                   <span className={`text-[10px] px-2.5 py-0.5 rounded-full border ${candidate.statusColor}`}>
-                    {candidate.status}
+                    Demo: {candidate.status}
                   </span>
                 </div>
                 
                 <div className="flex items-center gap-3 text-xs text-[#817A91]">
                   <span>{candidate.trade}</span>
                   <span>•</span>
-                  <span>Exp: {candidate.experience}</span>
+                  <span>Sample exp: {candidate.experience}</span>
                   <span>•</span>
-                  <span>Tasks: {candidate.tasksCompleted}</span>
+                  <span>Demo tasks: {candidate.tasksCompleted}</span>
                 </div>
+
+                {candidate.completionRecord && (
+                  <div className="mt-2 text-xs space-y-1">
+                    <p className="font-semibold">
+                      Safety outcome: {candidate.completionRecord.safetyStatus}
+                    </p>
+                    <p className="text-amber-800 font-semibold">
+                      No official certification issued.
+                    </p>
+                  </div>
+                )}
+
+
               </div>
             </div>
 
@@ -131,13 +159,14 @@ export default function AssessorQueue({ onSelectCandidate }) {
                 <Clock className="w-3.5 h-3.5" /> {candidate.time}
               </span>
               <button
+                disabled={Boolean(candidate.completionRecord)}
                 onClick={(e) => {
                   e.stopPropagation();
-                  onSelectCandidate(candidate);
+                  if (!candidate.completionRecord) onSelectCandidate(candidate);
                 }}
-                className="py-2 px-4 rounded-xl text-xs font-bold bg-blush hover:bg-blush-dark text-[#29243A] shadow-xs flex items-center gap-1.5 cursor-pointer active:scale-95 transition-all"
+                className="py-2 px-4 rounded-xl text-xs font-bold bg-blush hover:bg-blush-dark text-[#29243A] shadow-xs flex items-center gap-1.5 cursor-pointer active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                <span>Evaluate</span>
+                <span>{candidate.completionRecord ? 'Demo Reviewed' : 'Demo Evaluation'}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -147,8 +176,8 @@ export default function AssessorQueue({ onSelectCandidate }) {
 
       {/* Footer Info */}
       <div className="pt-6 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-[#817A91]">
-        <span>Showing {filteredCandidates.length} candidate files</span>
-        <span>Adjudication policy: Double-marking enabled on 20% sample</span>
+        <span>Showing {filteredCandidates.length} sample candidate records</span>
+        <span>Double-marking and adjudication policies require authority approval.</span>
       </div>
 
     </div>

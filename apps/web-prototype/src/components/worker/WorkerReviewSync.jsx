@@ -1,15 +1,19 @@
-import React, { useState } from 'react';
-import { CheckCircle2, ShieldCheck, HardDrive, RefreshCw, FileText, ArrowRight, Wifi, WifiOff } from 'lucide-react';
+import { useState } from 'react';
+import { CheckCircle2, ShieldCheck, RefreshCw, ArrowRight, Wifi, WifiOff } from 'lucide-react';
 
 export default function WorkerReviewSync({ isOffline, onRestart }) {
   const [isSyncing, setIsSyncing] = useState(false);
-  const [synced, setSynced] = useState(!isOffline);
+  const [simulationCompleted, setSimulationCompleted] = useState(false);
 
   const handleManualSync = () => {
+    if (isOffline || isSyncing) return;
+
+    setSimulationCompleted(false);
     setIsSyncing(true);
+
     setTimeout(() => {
       setIsSyncing(false);
-      setSynced(true);
+      setSimulationCompleted(true);
     }, 2000);
   };
 
@@ -26,16 +30,16 @@ export default function WorkerReviewSync({ isOffline, onRestart }) {
       {/* Top Header */}
       <div>
         <div className="flex items-center justify-between text-xs text-[#817A91] mb-6 pb-3 border-b border-slate-100">
-          <span className="font-semibold text-[#29243A]">Review & Sync Receipt</span>
+          <span className="font-semibold text-[#29243A]">Demo Review & Sync</span>
           
           <span className="flex items-center gap-1.5 text-[#29243A] text-xs font-bold bg-mint/50 px-3 py-1 rounded-full border border-mint">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" /> All 4 Tasks Done
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" /> All 4 Demo Tasks Done
           </span>
         </div>
 
-        <h2 className="text-2xl font-bold text-[#29243A] mb-1">Evidence Pack Signed</h2>
+        <h2 className="text-2xl font-bold text-[#29243A] mb-1">Demo Assessment Completed</h2>
         <p className="text-xs text-[#817A91] mb-6">
-          Your practical demonstrations are recorded and protected with cryptographic signatures.
+          All four task simulations are complete. No actual evidence has been recorded, hashed or digitally signed.
         </p>
 
         {/* 2-Column Responsive Summary */}
@@ -44,7 +48,7 @@ export default function WorkerReviewSync({ isOffline, onRestart }) {
           {/* Left: Task List with Hash Tags */}
           <div className="space-y-2.5">
             <span className="text-xs font-bold text-[#29243A] uppercase tracking-wider block mb-1">
-              Signed Task Lineage
+              Illustrative Evidence Summary
             </span>
 
             {tasksList.map((item, idx) => (
@@ -54,10 +58,10 @@ export default function WorkerReviewSync({ isOffline, onRestart }) {
               >
                 <div>
                   <div className="text-xs font-bold text-[#29243A]">{item.title}</div>
-                  <div className="text-[10px] text-[#817A91] font-mono mt-0.5">{item.hash} • {item.time}</div>
+                  <div className="text-[10px] text-[#817A91] font-mono mt-0.5">Sample hash: {item.hash} • Sample time: {item.time}</div>
                 </div>
                 <span className="text-[10px] font-bold text-emerald-700 bg-mint/40 px-2 py-0.5 rounded-md border border-mint">
-                  ✓ Signed
+                  Demo completed
                 </span>
               </div>
             ))}
@@ -69,34 +73,43 @@ export default function WorkerReviewSync({ isOffline, onRestart }) {
               <div className="flex items-center justify-between mb-3">
                 <span className="text-xs font-bold text-[#29243A] uppercase tracking-wider flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                  C2PA Audit Receipt
+                  Illustrative Manifest
                 </span>
                 <span className="text-[10px] font-mono bg-slate-100 text-[#817A91] px-2 py-0.5 rounded border border-slate-200">
-                  SESSION #8841
+                  DEMO SESSION
                 </span>
               </div>
 
               {/* Code snippet manifest like PDF page 11 */}
               <div className="bg-slate-900 text-slate-200 rounded-xl p-3 font-mono text-[11px] leading-relaxed mb-4">
-                <div className="text-blush">device_attestation: "play_integrity:ok"</div>
-                <div className="text-mint">capture_challenge: "word:LAMP"</div>
-                <div className="text-butter">quality_checks: "blur:ok, light:ok"</div>
-                <div className="text-slate-400">sync_status: {isOffline ? '"offline_enqueued"' : '"server_receipt_5521"'}</div>
+                <div className="text-blush">device_attestation: "not_implemented"</div>
+                <div className="text-mint">sample_challenge: "word:LAMP"</div>
+                <div className="text-butter">quality_checks: "not_performed"</div>
+                <div className="text-slate-400">sync_status: {isOffline ? '"demo_offline"' : '"demo_online"'}</div>
               </div>
 
               {/* Network Status Banner */}
               {isOffline ? (
                 <div className="p-3 rounded-xl bg-butter/50 border border-butter-dark/50 text-xs text-[#29243A] flex items-center gap-2">
                   <WifiOff className="w-4 h-4 shrink-0 text-amber-800" />
-                  <span>Stored securely on device. Will auto-sync when network returns.</span>
+                  <span>Simulated offline mode. Persistent storage and automatic synchronization are planned.</span>
                 </div>
               ) : (
                 <div className="p-3 rounded-xl bg-mint/50 border border-mint text-xs text-[#29243A] flex items-center gap-2">
                   <Wifi className="w-4 h-4 shrink-0 text-emerald-700" />
-                  <span>Synchronised with Assessor Portal (Candidate C-1042 ready for review).</span>
+                  <span>Simulated online mode. No evidence has been uploaded to the assessor portal.</span>
                 </div>
               )}
             </div>
+
+            {simulationCompleted && (
+              <div
+                role="status"
+                className="mt-3 p-3 rounded-xl bg-mint/40 border border-mint text-xs text-[#29243A]"
+              >
+                Synchronization simulation completed. No evidence was uploaded.
+              </div>
+            )}
 
             {/* Sync Action */}
             <div className="pt-4 mt-2">
@@ -110,7 +123,7 @@ export default function WorkerReviewSync({ isOffline, onRestart }) {
                 }`}
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
-                <span>{isSyncing ? 'Syncing...' : 'Sync Evidence Pack Now'}</span>
+                <span>{isSyncing ? 'Simulating sync...' : simulationCompleted ? 'Repeat Sync Simulation' : 'Simulate Synchronization'}</span>
               </button>
             </div>
           </div>
@@ -124,7 +137,7 @@ export default function WorkerReviewSync({ isOffline, onRestart }) {
           onClick={onRestart}
           className="text-xs text-[#817A91] hover:text-[#29243A] underline cursor-pointer"
         >
-          Start New Assessment
+          Exit Demo
         </button>
 
         <button

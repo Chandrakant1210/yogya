@@ -1,29 +1,29 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Mic, MicOff, CheckCircle2, ArrowRight, ArrowLeft, Sparkles, Volume2 } from 'lucide-react';
 
 export default function WorkerVoiceDeclaration({ onNext, onBack, selectedTrade, setSelectedTrade }) {
   const [isRecording, setIsRecording] = useState(false);
-  const [transcript, setTranscript] = useState(
+  const transcript = (
     "I have 8 years of experience doing domestic electrical work: house wiring, switch socket installation, testing with multimeter, and troubleshooting lighting circuits."
   );
 
-  // Official QP/NOS Matches
+  // Illustrative trade suggestions - not verified occupational standards
   const matchedTrades = [
     {
-      id: 'QP-ELE-3101',
+      id: 'demo-domestic-electrician',
       title: 'Domestic Electrician',
-      nsqf: 'Level 4',
-      code: 'ELE/Q6001',
-      confidence: 96,
+      nsqf: 'Level unverified',
+      code: 'Pending verification',
+
       standards: ['Safe Isolation', 'Cable & Protection Selection', 'Termination & Testing'],
       isRecommended: true
     },
     {
-      id: 'QP-ELE-3102',
+      id: 'demo-industrial-electrician',
       title: 'Industrial Electrician',
-      nsqf: 'Level 4',
-      code: 'ELE/Q6002',
-      confidence: 74,
+      nsqf: 'Level unverified',
+      code: 'Pending verification',
+
       standards: ['Panel Wiring', '3-Phase Motor Control'],
       isRecommended: false
     }
@@ -51,13 +51,13 @@ export default function WorkerVoiceDeclaration({ onNext, onBack, selectedTrade, 
             <span className="font-semibold text-[#29243A]">Step 2 of 4 • Voice Declaration</span>
           </div>
           <span className="flex items-center gap-1.5 text-[#29243A] text-xs font-bold bg-mint/50 px-3 py-1 rounded-full border border-mint">
-            <CheckCircle2 className="w-3.5 h-3.5" /> Audio Engine Ready
+            <CheckCircle2 className="w-3.5 h-3.5" /> Demo Audio Mode
           </span>
         </div>
 
         <h2 className="text-2xl font-bold text-[#29243A] mb-1">Tell us about your work</h2>
         <p className="text-xs text-[#817A91] mb-6">
-          Tap the microphone and describe what jobs you do every day, your tools, and your experience.
+          Simulate a voice declaration using a predefined sample. Actual speech recognition is planned.
         </p>
 
         {/* 2-Column Responsive Layout */}
@@ -77,20 +77,20 @@ export default function WorkerVoiceDeclaration({ onNext, onBack, selectedTrade, 
             </button>
 
             <span className="mt-4 text-sm font-bold text-[#29243A]">
-              {isRecording ? "Listening... (Speak now)" : "Tap to Speak"}
+              {isRecording ? "Simulating recording..." : "Simulate Voice Input"}
             </span>
             <span className="text-xs text-[#817A91] mt-1">
-              Supports Hindi, English & regional dialects
+              Multilingual speech recognition planned
             </span>
 
             {/* Transcript Preview */}
             <div className="w-full mt-6 text-left bg-white border border-slate-200/80 rounded-xl p-4 shadow-2xs">
               <div className="flex items-center justify-between text-xs text-[#817A91] mb-2">
                 <span className="font-bold uppercase tracking-wider text-[#29243A] text-[10px]">
-                  Spoken Transcript
+                  Sample Transcript
                 </span>
                 <span className="flex items-center gap-1 text-xs font-semibold text-[#29243A] cursor-pointer">
-                  <Volume2 className="w-3 h-3 text-lilac-dark" /> Playback
+                  <Volume2 className="w-3 h-3 text-lilac-dark" /> Playback planned
                 </span>
               </div>
               <p className="text-xs text-[#29243A] italic leading-relaxed">
@@ -105,7 +105,7 @@ export default function WorkerVoiceDeclaration({ onNext, onBack, selectedTrade, 
               <div className="flex items-center gap-2 mb-3">
                 <Sparkles className="w-4 h-4 text-lilac-dark" />
                 <span className="text-xs font-bold text-[#29243A] uppercase tracking-wider">
-                  AI Standard Matching (Official QP/NOS)
+                  Illustrative Trade Suggestions
                 </span>
               </div>
 
@@ -130,7 +130,7 @@ export default function WorkerVoiceDeclaration({ onNext, onBack, selectedTrade, 
                           </span>
                         </div>
                         <span className="text-xs font-bold text-[#29243A] bg-mint/50 px-2.5 py-0.5 rounded-full border border-mint">
-                          {trade.confidence}% Match
+                          Demo suggestion
                         </span>
                       </div>
 
@@ -153,7 +153,7 @@ export default function WorkerVoiceDeclaration({ onNext, onBack, selectedTrade, 
             </div>
 
             <p className="text-[11px] text-[#817A91] italic mt-3">
-              Official occupational content remains authoritative. Qualified assessor confirms the qualification.
+              Illustrative suggestions only. Official QP/NOS verification and assessor confirmation are required before real assessment.
             </p>
           </div>
 
@@ -166,7 +166,7 @@ export default function WorkerVoiceDeclaration({ onNext, onBack, selectedTrade, 
           onClick={onNext}
           className="py-3.5 px-8 rounded-2xl font-bold text-sm bg-blush hover:bg-blush-dark text-[#29243A] shadow-md shadow-blush/20 active:scale-[0.99] flex items-center gap-2 cursor-pointer"
         >
-          <span>Confirm Trade & View Plan</span>
+          <span>Select Demo Trade & View Plan</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>

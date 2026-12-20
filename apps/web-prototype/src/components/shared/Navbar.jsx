@@ -1,4 +1,3 @@
-import React from 'react';
 import { Smartphone, Monitor, Wifi, WifiOff, Award } from 'lucide-react';
 
 export default function Navbar({ activeRole, setActiveRole, isOffline, setIsOffline }) {
@@ -18,7 +17,7 @@ export default function Navbar({ activeRole, setActiveRole, isOffline, setIsOffl
                 RPL-Assist 2.0
               </span>
             </div>
-            <p className="text-xs text-[#817A91]">Offline-First Evidence-Centred RPL Platform</p>
+            <p className="text-xs text-[#817A91]">Evidence-Centred RPL Platform Prototype</p>
           </div>
         </div>
 
@@ -60,10 +59,10 @@ export default function Navbar({ activeRole, setActiveRole, isOffline, setIsOffl
                 ? 'bg-butter text-[#29243A] border-butter-dark/50'
                 : 'bg-mint text-[#29243A] border-mint-dark/50'
             }`}
-            title="Toggle network simulation"
+            title="Simulate network status (demo only)"
           >
             {isOffline ? <WifiOff className="w-4 h-4" /> : <Wifi className="w-4 h-4" />}
-            <span>{isOffline ? 'Offline Mode' : 'Online (Sync)'}</span>
+            <span>{isOffline ? 'Demo: Offline' : 'Demo: Online'}</span>
           </button>
 
         </div>

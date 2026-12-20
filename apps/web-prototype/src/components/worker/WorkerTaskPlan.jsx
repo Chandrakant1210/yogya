@@ -1,16 +1,15 @@
-import React from 'react';
 import { ShieldAlert, Video, Mic, ArrowRight, ArrowLeft, Clock, HardDrive } from 'lucide-react';
 
-export default function WorkerTaskPlan({ onStartTask, onBack }) {
+export default function WorkerTaskPlan({ onStartTask, onBack, completedTasks = [] }) {
   const tasks = [
     {
       id: 1,
       title: 'Wire and test a socket point',
       duration: '4-5 mins',
-      type: 'Safety Gate',
+      type: 'Demo Safety Check',
       typeColor: 'bg-butter/60 text-[#29243A] border-butter-dark/50 font-bold',
       icon: ShieldAlert,
-      description: 'Isolate main supply, strip cables safely, wire 3-pin socket with proper earth and polarity.',
+      description: 'Illustrative socket wiring assessment on a supervised, de-energized training board.',
       status: 'Ready'
     },
     {
@@ -20,7 +19,7 @@ export default function WorkerTaskPlan({ onStartTask, onBack }) {
       type: 'Video Evidence',
       typeColor: 'bg-slate-100 text-[#29243A] border-slate-200',
       icon: Video,
-      description: 'Use multimeter or neon tester to verify voltage, phase, neutral and earth continuity.',
+      description: 'Illustrative circuit testing assessment under qualified supervision.',
       status: 'Pending'
     },
     {
@@ -30,7 +29,7 @@ export default function WorkerTaskPlan({ onStartTask, onBack }) {
       type: 'Video Evidence',
       typeColor: 'bg-slate-100 text-[#29243A] border-slate-200',
       icon: Video,
-      description: 'Identify simulated loose neutral wire or blown fuse and demonstrate troubleshooting method.',
+      description: 'Illustrative fault identification on a supervised training board.',
       status: 'Pending'
     },
     {
@@ -40,10 +39,14 @@ export default function WorkerTaskPlan({ onStartTask, onBack }) {
       type: 'Voice Viva',
       typeColor: 'bg-lilac/40 text-[#29243A] border-lilac/60 font-semibold',
       icon: Mic,
-      description: 'Answer two NOS-derived oral questions: "What check do you perform before touching wires?"',
+      description: 'Sample oral question: "What check do you perform before touching wires?"',
       status: 'Pending'
     }
   ];
+
+  const nextTask = tasks.find(
+    (task) => !completedTasks.includes(task.id)
+  );
 
   return (
     <div className="flex-1 flex flex-col justify-between text-[#29243A]">
@@ -60,11 +63,11 @@ export default function WorkerTaskPlan({ onStartTask, onBack }) {
           
           <div className="flex items-center gap-2">
             <span className="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 text-[#29243A] font-bold border border-slate-200">
-              0 of 4 done
+              {completedTasks.length} of {tasks.length} demo tasks done
             </span>
             {/* Pistachio Mint for Saved on Device */}
             <span className="flex items-center gap-1.5 text-[#29243A] text-xs font-bold bg-mint/50 px-3 py-1 rounded-full border border-mint">
-              <HardDrive className="w-3.5 h-3.5" /> Saved on device
+              <HardDrive className="w-3.5 h-3.5" /> Demo Plan
             </span>
           </div>
         </div>
@@ -72,9 +75,9 @@ export default function WorkerTaskPlan({ onStartTask, onBack }) {
         {/* Plan Header */}
         <div className="flex items-baseline justify-between mb-4">
           <div>
-            <h2 className="text-2xl font-bold text-[#29243A]">4 Short Practical Tasks</h2>
+            <h2 className="text-2xl font-bold text-[#29243A]">4 Illustrative Practical Tasks</h2>
             <p className="text-xs text-[#817A91] mt-1">
-              Optimised evidence set covering all Domestic Electrician (Level 4) criteria.
+              Sample Domestic Electrician assessment plan. Official criteria and evidence requirements require expert approval.
             </p>
           </div>
         </div>
@@ -83,6 +86,7 @@ export default function WorkerTaskPlan({ onStartTask, onBack }) {
         <div className="space-y-3 mb-6">
           {tasks.map((task) => {
             const Icon = task.icon;
+            const isCompleted = completedTasks.includes(task.id);
             return (
               <div
                 key={task.id}
@@ -97,6 +101,13 @@ export default function WorkerTaskPlan({ onStartTask, onBack }) {
                       <span className="font-bold text-sm text-[#29243A]">{task.title}</span>
                       <span className={`text-[10px] px-2.5 py-0.5 rounded-full border ${task.typeColor}`}>
                         {task.type}
+                      </span>
+                      <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
+                        isCompleted
+                          ? 'bg-mint/50 text-emerald-800'
+                          : 'bg-slate-100 text-slate-500'
+                      }`}>
+                        {isCompleted ? 'Demo completed' : 'Pending'}
                       </span>
                     </div>
                     <p className="text-xs text-[#817A91] leading-relaxed max-w-xl">
@@ -113,7 +124,7 @@ export default function WorkerTaskPlan({ onStartTask, onBack }) {
                     onClick={() => onStartTask(task.id)}
                     className="py-1.5 px-4 rounded-xl text-xs font-bold bg-blush hover:bg-blush-dark text-[#29243A] cursor-pointer shadow-xs active:scale-95 transition-all"
                   >
-                    Start
+                    {isCompleted ? "Repeat demo" : "Start demo"}
                   </button>
                 </div>
               </div>
@@ -123,8 +134,8 @@ export default function WorkerTaskPlan({ onStartTask, onBack }) {
 
         {/* Offline reassurance note */}
         <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70 text-xs text-[#817A91] flex items-center justify-between">
-          <span>Pause any time. All captured evidence is stored securely on your device.</span>
-          <span className="text-[#29243A] font-semibold">Total time: ~15 mins</span>
+          <span>Demo only. Secure offline evidence storage is planned.</span>
+          <span className="text-[#29243A] font-semibold">Illustrative time: ~15 mins</span>
         </div>
       </div>
 
@@ -138,10 +149,10 @@ export default function WorkerTaskPlan({ onStartTask, onBack }) {
         </button>
 
         <button
-          onClick={() => onStartTask(1)}
+          onClick={() => nextTask && onStartTask(nextTask.id)}
           className="py-3.5 px-8 rounded-2xl font-bold text-sm bg-blush hover:bg-blush-dark text-[#29243A] shadow-md shadow-blush/20 active:scale-[0.99] flex items-center gap-2 cursor-pointer"
         >
-          <span>Start Task 1 (Socket Point)</span>
+          <span>{nextTask ? `Preview Demo Task ${nextTask.id}` : "All demo tasks completed"}</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>

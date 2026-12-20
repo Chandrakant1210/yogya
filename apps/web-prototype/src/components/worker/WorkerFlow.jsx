@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import WorkerHome from './WorkerHome';
 import WorkerLanguageConsent from './WorkerLanguageConsent';
 import WorkerVoiceDeclaration from './WorkerVoiceDeclaration';
@@ -12,9 +12,30 @@ export default function WorkerFlow({ isOffline }) {
 
   // Shared state
   const [selectedLanguage, setSelectedLanguage] = useState('Hindi');
-  const [consentGiven, setConsentGiven] = useState(true);
-  const [selectedTrade, setSelectedTrade] = useState('QP-ELE-3101');
+  const [consentGiven, setConsentGiven] = useState(false);
+  const [selectedTrade, setSelectedTrade] = useState('demo-domestic-electrician');
   const [activeTaskId, setActiveTaskId] = useState(1);
+  const [completedTasks, setCompletedTasks] = useState([]);
+
+  const handleTaskComplete = () => {
+    const updatedTasks = [...new Set([...completedTasks, activeTaskId])];
+
+    setCompletedTasks(updatedTasks);
+
+    if (updatedTasks.length === 4) {
+      setCurrentStep('review');
+    } else {
+      setCurrentStep('plan');
+    }
+  };
+
+  const startNewDemo = () => {
+    setConsentGiven(false);
+    setSelectedTrade('demo-domestic-electrician');
+    setActiveTaskId(1);
+    setCompletedTasks([]);
+    setCurrentStep('language');
+  };
 
   return (
     <div className="flex-1 flex flex-col w-full max-w-4xl mx-auto my-auto py-4">
@@ -22,8 +43,8 @@ export default function WorkerFlow({ isOffline }) {
       {currentStep === 'home' && (
         <div className="bg-white border border-slate-200/80 rounded-3xl p-8 lg:p-12 shadow-sm">
           <WorkerHome
-            onStart={() => setCurrentStep('language')}
-            onResume={() => setCurrentStep('plan')}
+            onStart={startNewDemo}
+            onResume={startNewDemo}
           />
         </div>
       )}
@@ -48,7 +69,13 @@ export default function WorkerFlow({ isOffline }) {
           <WorkerVoiceDeclaration
             selectedTrade={selectedTrade}
             setSelectedTrade={setSelectedTrade}
-            onNext={() => setCurrentStep('plan')}
+            onNext={() => {
+              if (selectedTrade !== 'demo-domestic-electrician') {
+                window.alert('This trade is not available in the current demo. Please select Domestic Electrician.');
+                return;
+              }
+              setCurrentStep('plan');
+            }}
             onBack={() => setCurrentStep('language')}
           />
         </div>
@@ -58,6 +85,7 @@ export default function WorkerFlow({ isOffline }) {
       {currentStep === 'plan' && (
         <div className="bg-white border border-slate-200/80 rounded-3xl p-8 lg:p-10 shadow-sm">
           <WorkerTaskPlan
+            completedTasks={completedTasks}
             onStartTask={(taskId) => {
               setActiveTaskId(taskId);
               setCurrentStep('capture');
@@ -72,7 +100,7 @@ export default function WorkerFlow({ isOffline }) {
         <div className="bg-white border border-slate-200/80 rounded-3xl p-8 lg:p-10 shadow-sm">
           <WorkerLiveCapture
             taskId={activeTaskId}
-            onCaptureComplete={() => setCurrentStep('review')}
+            onCaptureComplete={handleTaskComplete}
             onBack={() => setCurrentStep('plan')}
           />
         </div>

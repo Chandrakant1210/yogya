@@ -1,4 +1,3 @@
-import React from 'react';
 import { Wifi, WifiOff, BatteryMedium } from 'lucide-react';
 
 export default function MobileFrame({ children, isOffline }) {
@@ -9,7 +8,7 @@ export default function MobileFrame({ children, isOffline }) {
         
         {/* Device Status Bar */}
         <div className="bg-slate-950 px-6 py-2.5 flex items-center justify-between text-xs text-slate-400 select-none border-b border-slate-800">
-          <span className="font-semibold text-slate-200">10:45 AM</span>
+          <span className="font-semibold text-slate-200">Demo Device</span>
           
           {/* Speaker / Camera Notch */}
           <div className="w-20 h-3.5 bg-slate-800 rounded-full mx-auto" />
@@ -17,11 +16,11 @@ export default function MobileFrame({ children, isOffline }) {
           <div className="flex items-center gap-2">
             {isOffline ? (
               <span className="flex items-center gap-1 text-amber-400 text-[10px]">
-                <WifiOff className="w-3.5 h-3.5" /> Offline
+                <WifiOff className="w-3.5 h-3.5" /> Demo Offline
               </span>
             ) : (
               <span className="flex items-center gap-1 text-emerald-400 text-[10px]">
-                <Wifi className="w-3.5 h-3.5" /> 4G
+                <Wifi className="w-3.5 h-3.5" /> Demo Online
               </span>
             )}
             <BatteryMedium className="w-4 h-4 text-slate-300" />

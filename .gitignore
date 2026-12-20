@@ -22,3 +22,106 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# ==========================================
+# Yogya Monorepo
+# ==========================================
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+key.properties
+secrets/
+
+# JavaScript and Next.js
+.next/
+out/
+.turbo/
+.vercel/
+*.tsbuildinfo
+.eslintcache
+
+# Python and FastAPI
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.eggs/
+build/
+
+# Flutter and Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+**/android/local.properties
+**/android/.gradle/
+**/ios/Pods/
+
+# AI and machine learning artifacts
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.safetensors
+*.ckpt
+*.gguf
+mlruns/
+mlartifacts/
+.dvc/cache/
+.dvc/tmp/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Local infrastructure data
+postgres-data/
+minio-data/
+redis-data/
+volumes/
+
+# Sensitive assessment data
+local-data/
+worker-evidence/
+captured-evidence/
+uploads/
+private-data/
+
+# Testing and coverage
+coverage/
+.coverage
+.coverage.*
+htmlcov/
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Operating system files
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
