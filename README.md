@@ -748,3 +748,36 @@ assessment platform that helps experienced workers demonstrate
 their abilities while preserving human accountability.
 
 **Yogya assists human assessors. It does not replace them.**
+
+## Phase 02 - Backend Foundation
+
+The following components are implemented for local demonstration.
+
+| Component | Status |
+|---|---|
+| FastAPI backend | Implemented |
+| PostgreSQL + pgvector | Implemented |
+| SQLAlchemy models | Implemented |
+| Alembic migrations | Implemented |
+| Draft trade package integration | Implemented |
+| Demo worker and assessment APIs | Implemented |
+| Evidence metadata API | Implemented |
+| Evidence request replay handling | Implemented |
+| Initial audit event storage | Implemented |
+| Health and readiness endpoints | Implemented |
+| Backend automated tests | Implemented |
+| Authentication and RLS | Pending |
+| Flutter offline worker app | Pending |
+| Actual evidence upload | Pending |
+| Backend blind-first scoring | Pending |
+| Backend safety policy enforcement | Pending |
+| Hash-chained audit log | Pending |
+| Official certification | Disabled |
+
+See backend/README.md and infrastructure/README.md
+for local setup instructions.
+
+The React web prototype is not yet connected to these APIs.
+
+This milestone is not a production deployment or an approved
+occupational assessment system.

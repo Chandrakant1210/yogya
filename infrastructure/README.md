@@ -1,21 +1,44 @@
-# Infrastructure
+# Yogya Infrastructure
+
+## Phase 02 - Local Development
+
+Docker Compose provisions PostgreSQL 16 with pgvector.
+
+| Component | Configuration |
+|---|---|
+| Compose project | yogya |
+| Database | yogya |
+| Host binding | 127.0.0.1:5433 |
+| Container port | 5432 |
+| Storage | Persistent named volume |
+| Network | Dedicated bridge network |
+
+## Start
+
+From repository root:
+
+    docker compose --env-file backend/.env -f infrastructure/compose.yml up -d --wait
 
 ## Status
-Planned - Not implemented.
 
-## Target Technology
-- Docker
-- Docker Compose
-- S3-compatible object storage
-- Prometheus
-- Grafana
-- OpenTelemetry
+    docker compose --env-file backend/.env -f infrastructure/compose.yml ps
 
-## Responsibilities
-- Local development environments.
-- Service configuration.
-- Database and storage deployment.
-- Monitoring and observability.
-- Backup and recovery.
+## Stop Without Deleting Data
 
-Kubernetes deployment is planned for a later stage.
+    docker compose --env-file backend/.env -f infrastructure/compose.yml stop
+
+## Security
+
+Database credentials are generated locally.
+Never commit backend/.env.
+
+The database is bound to localhost for development.
+
+The pgvector image tag is not digest-pinned yet.
+
+Production identity management, object storage,
+workflow orchestration, monitoring, backups,
+least-privilege database roles and RLS remain pending.
+
+Do not delete persistent volumes without reviewing
+their contents and backup requirements.

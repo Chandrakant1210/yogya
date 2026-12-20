@@ -1,0 +1,28 @@
+name: yogya
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: yogya
+      POSTGRES_USER: yogya
+      POSTGRES_PASSWORD: ${YOGYA_DB_PASSWORD:?Database password required}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - yogya_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U yogya -d yogya"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  postgres_data:
+
+networks:
+  yogya_network:
+    driver: bridge
