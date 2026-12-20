@@ -1,0 +1,102 @@
+{
+  "status": "illustrative_demo_only",
+  "authority_approved": false,
+  "blind_first": true,
+  "ai_scoring_allowed": false,
+  "revision_justification_required": true,
+  "passing_threshold": null,
+  "rubrics": [
+    {
+      "id": "DEMO-R01",
+      "title": "Work preparation and safety",
+      "evidence_ids": [
+        "DEMO-E02"
+      ],
+      "official_pc_id": null,
+      "score_levels": [
+        {
+          "score": 0,
+          "description": "Not demonstrated"
+        },
+        {
+          "score": 1,
+          "description": "Partially demonstrated"
+        },
+        {
+          "score": 2,
+          "description": "Demonstrated in the demo"
+        }
+      ],
+      "scored_by": "human_assessor"
+    },
+    {
+      "id": "DEMO-R02",
+      "title": "Training-board wiring workmanship",
+      "evidence_ids": [
+        "DEMO-E01"
+      ],
+      "official_pc_id": null,
+      "score_levels": [
+        {
+          "score": 0,
+          "description": "Not demonstrated"
+        },
+        {
+          "score": 1,
+          "description": "Partially demonstrated"
+        },
+        {
+          "score": 2,
+          "description": "Demonstrated in the demo"
+        }
+      ],
+      "scored_by": "human_assessor"
+    },
+    {
+      "id": "DEMO-R03",
+      "title": "Fault identification",
+      "evidence_ids": [
+        "DEMO-E03"
+      ],
+      "official_pc_id": null,
+      "score_levels": [
+        {
+          "score": 0,
+          "description": "Not demonstrated"
+        },
+        {
+          "score": 1,
+          "description": "Partially demonstrated"
+        },
+        {
+          "score": 2,
+          "description": "Demonstrated in the demo"
+        }
+      ],
+      "scored_by": "human_assessor"
+    },
+    {
+      "id": "DEMO-R04",
+      "title": "Explanation and communication",
+      "evidence_ids": [
+        "DEMO-E04"
+      ],
+      "official_pc_id": null,
+      "score_levels": [
+        {
+          "score": 0,
+          "description": "Not demonstrated"
+        },
+        {
+          "score": 1,
+          "description": "Partially demonstrated"
+        },
+        {
+          "score": 2,
+          "description": "Demonstrated in the demo"
+        }
+      ],
+      "scored_by": "human_assessor"
+    }
+  ]
+}

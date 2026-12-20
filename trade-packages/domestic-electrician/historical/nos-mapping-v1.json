@@ -1,0 +1,67 @@
+{
+  "schema_version": "0.1.0",
+  "trade_id": "domestic-electrician",
+  "qualification_name": "Electrician - Domestic Solutions",
+  "qp_code": "PSS/Q6001",
+  "source_qp_version": "1.0",
+  "source_id": "S02",
+  "source_document": "qualification-pack-legacy.pdf",
+  "source_page": 2,
+  "source_sha256": "1adbb0daf97427728ffa129179ccb24fc69b9dfe568b245872f300dc7666fe8c",
+  "status": "historical_reference",
+  "current_version_verified": false,
+  "approved_for_assessment": false,
+  "certification_enabled": false,
+  "nos": [
+    {
+      "nos_code": "PSS/N6001",
+      "skill_area_summary": "House wiring and fault repair",
+      "category": "technical",
+      "historically_compulsory": true,
+      "performance_criteria": []
+    },
+    {
+      "nos_code": "PSS/N6002",
+      "skill_area_summary": "Distribution, controls and circuit protection",
+      "category": "technical",
+      "historically_compulsory": true,
+      "performance_criteria": []
+    },
+    {
+      "nos_code": "PSS/N6003",
+      "skill_area_summary": "Household electrical equipment maintenance and repair",
+      "category": "technical",
+      "historically_compulsory": true,
+      "performance_criteria": []
+    },
+    {
+      "nos_code": "PSS/N6005",
+      "skill_area_summary": "Customer relationship skills",
+      "category": "communication",
+      "historically_compulsory": true,
+      "performance_criteria": []
+    },
+    {
+      "nos_code": "PSS/N2001",
+      "skill_area_summary": "Basic health and safety",
+      "category": "safety",
+      "historically_compulsory": true,
+      "performance_criteria": []
+    },
+    {
+      "nos_code": "PSS/N1336",
+      "skill_area_summary": "Working effectively with others",
+      "category": "behavioural",
+      "historically_compulsory": true,
+      "performance_criteria": []
+    }
+  ],
+  "verification_notes": [
+    "Historical reference only.",
+    "Skill area summaries and categories are project-defined labels.",
+    "Current NOS applicability has not been verified.",
+    "Performance criteria extraction is pending.",
+    "Mandatory safety criteria require authority approval.",
+    "Not approved for operational assessment or certification."
+  ]
+}

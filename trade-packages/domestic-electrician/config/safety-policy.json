@@ -1,0 +1,35 @@
+{
+  "policy_version": "0.1.0",
+  "status": "draft_demo_only",
+  "authority_approved": false,
+  "certification_enabled": false,
+  "fail_closed": true,
+  "score_override_allowed": false,
+  "human_signoff_required": true,
+  "allowed_safety_states": [
+    "pending",
+    "satisfied",
+    "failed",
+    "insufficient_evidence"
+  ],
+  "blocking_states": [
+    "pending",
+    "failed",
+    "insufficient_evidence"
+  ],
+  "criteria": [
+    {
+      "id": "DEMO-S01",
+      "description": "Assessor confirms supervised de-energised training equipment",
+      "mandatory": true,
+      "official_pc_id": null
+    },
+    {
+      "id": "DEMO-S02",
+      "description": "Assessor confirms appropriate safety preparation",
+      "mandatory": true,
+      "official_pc_id": null
+    }
+  ],
+  "approved_outcome_thresholds": null
+}

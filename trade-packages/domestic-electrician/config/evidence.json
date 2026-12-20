@@ -1,0 +1,59 @@
+{
+  "status": "illustrative_demo_only",
+  "authority_approved": false,
+  "requirements": [
+    {
+      "id": "DEMO-E01",
+      "task_id": "DEMO-T01",
+      "description": "Supervised training-board wiring demonstration",
+      "accepted_types": [
+        "image",
+        "video"
+      ],
+      "required": true,
+      "official_pc_id": null
+    },
+    {
+      "id": "DEMO-E02",
+      "task_id": "DEMO-T02",
+      "description": "Assessor observation of safe work preparation",
+      "accepted_types": [
+        "image",
+        "video",
+        "assessor_note"
+      ],
+      "required": true,
+      "official_pc_id": null
+    },
+    {
+      "id": "DEMO-E03",
+      "task_id": "DEMO-T03",
+      "description": "Supervised fault-identification demonstration",
+      "accepted_types": [
+        "image",
+        "video",
+        "assessor_note"
+      ],
+      "required": true,
+      "official_pc_id": null
+    },
+    {
+      "id": "DEMO-E04",
+      "task_id": "DEMO-T04",
+      "description": "Assessor-led oral explanation",
+      "accepted_types": [
+        "audio",
+        "assessor_note"
+      ],
+      "required": true,
+      "official_pc_id": null
+    }
+  ],
+  "integrity_requirements": {
+    "sha256_required": true,
+    "capture_manifest_required": true,
+    "duplicate_check_required": true,
+    "quality_check_required": true
+  },
+  "implementation_status": "requirements_only"
+}

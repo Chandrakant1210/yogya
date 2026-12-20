@@ -1,0 +1,1062 @@
+{
+  "schema_version": "0.1.0",
+  "trade_id": "domestic-electrician",
+  "qp_code": "PSS/Q6001",
+  "source_qp_version": "1.0",
+  "source_id": "S02",
+  "source_sha256": "1adbb0daf97427728ffa129179ccb24fc69b9dfe568b245872f300dc7666fe8c",
+  "status": "historical_reference",
+  "current_version_verified": false,
+  "manual_review_completed": false,
+  "marks_verified": false,
+  "approved_for_assessment": false,
+  "certification_enabled": false,
+  "nos": [
+    {
+      "nos_code": "PSS/N6001",
+      "pc_count": 22,
+      "performance_criteria": [
+        {
+          "pc_id": "PC1",
+          "internal_id": "PSS/N6001:PC1",
+          "source_page": 6,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC2",
+          "internal_id": "PSS/N6001:PC2",
+          "source_page": 6,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC3",
+          "internal_id": "PSS/N6001:PC3",
+          "source_page": 6,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC4",
+          "internal_id": "PSS/N6001:PC4",
+          "source_page": 6,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC5",
+          "internal_id": "PSS/N6001:PC5",
+          "source_page": 6,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC6",
+          "internal_id": "PSS/N6001:PC6",
+          "source_page": 6,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC7",
+          "internal_id": "PSS/N6001:PC7",
+          "source_page": 6,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC8",
+          "internal_id": "PSS/N6001:PC8",
+          "source_page": 6,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC9",
+          "internal_id": "PSS/N6001:PC9",
+          "source_page": 6,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC10",
+          "internal_id": "PSS/N6001:PC10",
+          "source_page": 6,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC11",
+          "internal_id": "PSS/N6001:PC11",
+          "source_page": 6,
+          "quality_flagged": true,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC12",
+          "internal_id": "PSS/N6001:PC12",
+          "source_page": 7,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC13",
+          "internal_id": "PSS/N6001:PC13",
+          "source_page": 7,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC14",
+          "internal_id": "PSS/N6001:PC14",
+          "source_page": 7,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC15",
+          "internal_id": "PSS/N6001:PC15",
+          "source_page": 7,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC16",
+          "internal_id": "PSS/N6001:PC16",
+          "source_page": 7,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC17",
+          "internal_id": "PSS/N6001:PC17",
+          "source_page": 7,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC18",
+          "internal_id": "PSS/N6001:PC18",
+          "source_page": 7,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC19",
+          "internal_id": "PSS/N6001:PC19",
+          "source_page": 7,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC20",
+          "internal_id": "PSS/N6001:PC20",
+          "source_page": 7,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC21",
+          "internal_id": "PSS/N6001:PC21",
+          "source_page": 7,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC22",
+          "internal_id": "PSS/N6001:PC22",
+          "source_page": 7,
+          "quality_flagged": true,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        }
+      ]
+    },
+    {
+      "nos_code": "PSS/N6002",
+      "pc_count": 28,
+      "performance_criteria": [
+        {
+          "pc_id": "PC1",
+          "internal_id": "PSS/N6002:PC1",
+          "source_page": 12,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC2",
+          "internal_id": "PSS/N6002:PC2",
+          "source_page": 12,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC3",
+          "internal_id": "PSS/N6002:PC3",
+          "source_page": 12,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC4",
+          "internal_id": "PSS/N6002:PC4",
+          "source_page": 12,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC5",
+          "internal_id": "PSS/N6002:PC5",
+          "source_page": 12,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC6",
+          "internal_id": "PSS/N6002:PC6",
+          "source_page": 12,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC7",
+          "internal_id": "PSS/N6002:PC7",
+          "source_page": 12,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC8",
+          "internal_id": "PSS/N6002:PC8",
+          "source_page": 12,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC9",
+          "internal_id": "PSS/N6002:PC9",
+          "source_page": 12,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC10",
+          "internal_id": "PSS/N6002:PC10",
+          "source_page": 12,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC11",
+          "internal_id": "PSS/N6002:PC11",
+          "source_page": 12,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC12",
+          "internal_id": "PSS/N6002:PC12",
+          "source_page": 12,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC13",
+          "internal_id": "PSS/N6002:PC13",
+          "source_page": 12,
+          "quality_flagged": true,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC14",
+          "internal_id": "PSS/N6002:PC14",
+          "source_page": 13,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC15",
+          "internal_id": "PSS/N6002:PC15",
+          "source_page": 13,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC16",
+          "internal_id": "PSS/N6002:PC16",
+          "source_page": 13,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC17",
+          "internal_id": "PSS/N6002:PC17",
+          "source_page": 13,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC18",
+          "internal_id": "PSS/N6002:PC18",
+          "source_page": 13,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC19",
+          "internal_id": "PSS/N6002:PC19",
+          "source_page": 13,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC20",
+          "internal_id": "PSS/N6002:PC20",
+          "source_page": 13,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC21",
+          "internal_id": "PSS/N6002:PC21",
+          "source_page": 13,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC22",
+          "internal_id": "PSS/N6002:PC22",
+          "source_page": 13,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC23",
+          "internal_id": "PSS/N6002:PC23",
+          "source_page": 13,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC24",
+          "internal_id": "PSS/N6002:PC24",
+          "source_page": 13,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC25",
+          "internal_id": "PSS/N6002:PC25",
+          "source_page": 13,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC26",
+          "internal_id": "PSS/N6002:PC26",
+          "source_page": 13,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC27",
+          "internal_id": "PSS/N6002:PC27",
+          "source_page": 13,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC28",
+          "internal_id": "PSS/N6002:PC28",
+          "source_page": 13,
+          "quality_flagged": true,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        }
+      ]
+    },
+    {
+      "nos_code": "PSS/N6003",
+      "pc_count": 25,
+      "performance_criteria": [
+        {
+          "pc_id": "PC1",
+          "internal_id": "PSS/N6003:PC1",
+          "source_page": 18,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC2",
+          "internal_id": "PSS/N6003:PC2",
+          "source_page": 18,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC3",
+          "internal_id": "PSS/N6003:PC3",
+          "source_page": 18,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC4",
+          "internal_id": "PSS/N6003:PC4",
+          "source_page": 18,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC5",
+          "internal_id": "PSS/N6003:PC5",
+          "source_page": 18,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC6",
+          "internal_id": "PSS/N6003:PC6",
+          "source_page": 18,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC7",
+          "internal_id": "PSS/N6003:PC7",
+          "source_page": 18,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC8",
+          "internal_id": "PSS/N6003:PC8",
+          "source_page": 18,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC9",
+          "internal_id": "PSS/N6003:PC9",
+          "source_page": 18,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC10",
+          "internal_id": "PSS/N6003:PC10",
+          "source_page": 18,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC11",
+          "internal_id": "PSS/N6003:PC11",
+          "source_page": 18,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC12",
+          "internal_id": "PSS/N6003:PC12",
+          "source_page": 18,
+          "quality_flagged": true,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC13",
+          "internal_id": "PSS/N6003:PC13",
+          "source_page": 19,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC14",
+          "internal_id": "PSS/N6003:PC14",
+          "source_page": 19,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC15",
+          "internal_id": "PSS/N6003:PC15",
+          "source_page": 19,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC16",
+          "internal_id": "PSS/N6003:PC16",
+          "source_page": 19,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC17",
+          "internal_id": "PSS/N6003:PC17",
+          "source_page": 19,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC18",
+          "internal_id": "PSS/N6003:PC18",
+          "source_page": 19,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC19",
+          "internal_id": "PSS/N6003:PC19",
+          "source_page": 19,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC20",
+          "internal_id": "PSS/N6003:PC20",
+          "source_page": 19,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC21",
+          "internal_id": "PSS/N6003:PC21",
+          "source_page": 19,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC22",
+          "internal_id": "PSS/N6003:PC22",
+          "source_page": 19,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC23",
+          "internal_id": "PSS/N6003:PC23",
+          "source_page": 19,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC24",
+          "internal_id": "PSS/N6003:PC24",
+          "source_page": 19,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC25",
+          "internal_id": "PSS/N6003:PC25",
+          "source_page": 19,
+          "quality_flagged": true,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        }
+      ]
+    },
+    {
+      "nos_code": "PSS/N6005",
+      "pc_count": 22,
+      "performance_criteria": [
+        {
+          "pc_id": "PC1",
+          "internal_id": "PSS/N6005:PC1",
+          "source_page": 24,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC2",
+          "internal_id": "PSS/N6005:PC2",
+          "source_page": 24,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC3",
+          "internal_id": "PSS/N6005:PC3",
+          "source_page": 24,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC4",
+          "internal_id": "PSS/N6005:PC4",
+          "source_page": 24,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC5",
+          "internal_id": "PSS/N6005:PC5",
+          "source_page": 24,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC6",
+          "internal_id": "PSS/N6005:PC6",
+          "source_page": 24,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC7",
+          "internal_id": "PSS/N6005:PC7",
+          "source_page": 24,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC8",
+          "internal_id": "PSS/N6005:PC8",
+          "source_page": 24,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC9",
+          "internal_id": "PSS/N6005:PC9",
+          "source_page": 24,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC10",
+          "internal_id": "PSS/N6005:PC10",
+          "source_page": 24,
+          "quality_flagged": true,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC11",
+          "internal_id": "PSS/N6005:PC11",
+          "source_page": 25,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC12",
+          "internal_id": "PSS/N6005:PC12",
+          "source_page": 25,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC13",
+          "internal_id": "PSS/N6005:PC13",
+          "source_page": 25,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC14",
+          "internal_id": "PSS/N6005:PC14",
+          "source_page": 25,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC15",
+          "internal_id": "PSS/N6005:PC15",
+          "source_page": 25,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC16",
+          "internal_id": "PSS/N6005:PC16",
+          "source_page": 25,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC17",
+          "internal_id": "PSS/N6005:PC17",
+          "source_page": 25,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC18",
+          "internal_id": "PSS/N6005:PC18",
+          "source_page": 25,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC19",
+          "internal_id": "PSS/N6005:PC19",
+          "source_page": 25,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC20",
+          "internal_id": "PSS/N6005:PC20",
+          "source_page": 25,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC21",
+          "internal_id": "PSS/N6005:PC21",
+          "source_page": 25,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC22",
+          "internal_id": "PSS/N6005:PC22",
+          "source_page": 25,
+          "quality_flagged": true,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        }
+      ]
+    },
+    {
+      "nos_code": "PSS/N2001",
+      "pc_count": 19,
+      "performance_criteria": [
+        {
+          "pc_id": "PC1",
+          "internal_id": "PSS/N2001:PC1",
+          "source_page": 29,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC2",
+          "internal_id": "PSS/N2001:PC2",
+          "source_page": 29,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC3",
+          "internal_id": "PSS/N2001:PC3",
+          "source_page": 29,
+          "quality_flagged": true,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC4",
+          "internal_id": "PSS/N2001:PC4",
+          "source_page": 30,
+          "quality_flagged": true,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC5",
+          "internal_id": "PSS/N2001:PC5",
+          "source_page": 30,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC6",
+          "internal_id": "PSS/N2001:PC6",
+          "source_page": 30,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC7",
+          "internal_id": "PSS/N2001:PC7",
+          "source_page": 30,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC8",
+          "internal_id": "PSS/N2001:PC8",
+          "source_page": 30,
+          "quality_flagged": true,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC9",
+          "internal_id": "PSS/N2001:PC9",
+          "source_page": 31,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC10",
+          "internal_id": "PSS/N2001:PC10",
+          "source_page": 31,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC11",
+          "internal_id": "PSS/N2001:PC11",
+          "source_page": 31,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC12",
+          "internal_id": "PSS/N2001:PC12",
+          "source_page": 31,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC13",
+          "internal_id": "PSS/N2001:PC13",
+          "source_page": 31,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC14",
+          "internal_id": "PSS/N2001:PC14",
+          "source_page": 31,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC15",
+          "internal_id": "PSS/N2001:PC15",
+          "source_page": 31,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC16",
+          "internal_id": "PSS/N2001:PC16",
+          "source_page": 31,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC17",
+          "internal_id": "PSS/N2001:PC17",
+          "source_page": 31,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC18",
+          "internal_id": "PSS/N2001:PC18",
+          "source_page": 31,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC19",
+          "internal_id": "PSS/N2001:PC19",
+          "source_page": 31,
+          "quality_flagged": true,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        }
+      ]
+    },
+    {
+      "nos_code": "PSS/N1336",
+      "pc_count": 10,
+      "performance_criteria": [
+        {
+          "pc_id": "PC1",
+          "internal_id": "PSS/N1336:PC1",
+          "source_page": 35,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC2",
+          "internal_id": "PSS/N1336:PC2",
+          "source_page": 35,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC3",
+          "internal_id": "PSS/N1336:PC3",
+          "source_page": 35,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC4",
+          "internal_id": "PSS/N1336:PC4",
+          "source_page": 35,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC5",
+          "internal_id": "PSS/N1336:PC5",
+          "source_page": 35,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC6",
+          "internal_id": "PSS/N1336:PC6",
+          "source_page": 35,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC7",
+          "internal_id": "PSS/N1336:PC7",
+          "source_page": 35,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC8",
+          "internal_id": "PSS/N1336:PC8",
+          "source_page": 35,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC9",
+          "internal_id": "PSS/N1336:PC9",
+          "source_page": 35,
+          "quality_flagged": false,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        },
+        {
+          "pc_id": "PC10",
+          "internal_id": "PSS/N1336:PC10",
+          "source_page": 35,
+          "quality_flagged": true,
+          "verification_status": "pending_manual_review",
+          "approved_for_assessment": false
+        }
+      ]
+    }
+  ],
+  "total_pc_count": 126,
+  "quality_flagged_count": 13
+}

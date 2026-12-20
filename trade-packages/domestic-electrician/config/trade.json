@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.1.0",
+  "package_version": "0.1.0",
+  "trade_id": "domestic-electrician",
+  "display_name": "Domestic Electrician",
+  "status": "draft_demo_only",
+  "qualification_file": "qualification.json",
+  "evidence_file": "evidence.json",
+  "rubric_file": "rubrics.json",
+  "safety_file": "safety-policy.json",
+  "historical_standards_enabled": false,
+  "offline_first": true,
+  "blind_first_scoring": true,
+  "human_signoff_required": true,
+  "score_change_justification_required": true,
+  "ai_final_decision_allowed": false,
+  "approved_for_assessment": false,
+  "certification_enabled": false
+}

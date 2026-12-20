@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.1.0",
+  "trade_id": "domestic-electrician",
+  "qualification_name": "Electrician - Domestic Solutions",
+  "qp_code": "PSS/Q6001",
+  "nqr_code": "QG-03-PW-04246-2025-V2-PSSC",
+  "listed_version": "4",
+  "nsqf_level": 3,
+  "notional_hours": 420,
+  "listed_valid_until": "2028-05-07",
+  "source_id": "S01",
+  "source_page": 2,
+  "source_row": 14,
+  "metadata_status": "verified_against_collected_pssc_listing",
+  "current_qualification_verified": false,
+  "rpl_eligibility_verified": false,
+  "authority_approved": false,
+  "certification_enabled": false
+}

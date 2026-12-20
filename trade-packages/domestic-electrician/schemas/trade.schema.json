@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Yogya Draft Trade Configuration",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "package_version",
+    "trade_id",
+    "display_name",
+    "status",
+    "qualification_file",
+    "evidence_file",
+    "rubric_file",
+    "safety_file",
+    "historical_standards_enabled",
+    "offline_first",
+    "blind_first_scoring",
+    "human_signoff_required",
+    "score_change_justification_required",
+    "ai_final_decision_allowed",
+    "approved_for_assessment",
+    "certification_enabled"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "package_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trade_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "const": "draft_demo_only"
+    },
+    "qualification_file": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_file": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rubric_file": {
+      "type": "string",
+      "minLength": 1
+    },
+    "safety_file": {
+      "type": "string",
+      "minLength": 1
+    },
+    "offline_first": {
+      "const": true
+    },
+    "blind_first_scoring": {
+      "const": true
+    },
+    "human_signoff_required": {
+      "const": true
+    },
+    "score_change_justification_required": {
+      "const": true
+    },
+    "historical_standards_enabled": {
+      "const": false
+    },
+    "ai_final_decision_allowed": {
+      "const": false
+    },
+    "approved_for_assessment": {
+      "const": false
+    },
+    "certification_enabled": {
+      "const": false
+    }
+  },
+  "additionalProperties": false
+}
