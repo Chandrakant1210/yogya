@@ -1,0 +1,26 @@
+name: yogya-policy
+
+services:
+  opa:
+    image: openpolicyagent/opa:1.23.3
+    restart: unless-stopped
+    command:
+      - run
+      - --server
+      - --addr=0.0.0.0:8181
+      - --authentication=token
+      - --authorization=basic
+      - --log-level=error
+      - /policies/authz.rego
+      - /policies/server.rego
+    environment:
+      YOGYA_OPA_TOKEN: ${YOGYA_OPA_TOKEN:?Generate the local OPA token first}
+    ports:
+      - "127.0.0.1:8181:8181"
+    volumes:
+      - ./opa:/policies:ro
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

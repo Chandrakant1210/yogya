@@ -1,10 +1,9 @@
 from alembic import context
-from sqlalchemy import pool, create_engine
+from sqlalchemy import create_engine, pool
 
 from app.core.config import settings
 from app.db.base import Base
 from app.models import domain  # noqa: F401
-
 
 target_metadata = Base.metadata
 

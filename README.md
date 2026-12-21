@@ -781,3 +781,17 @@ The React web prototype is not yet connected to these APIs.
 
 This milestone is not a production deployment or an approved
 occupational assessment system.
+
+## Phase 03 - Identity and Access Security
+
+The development security foundation includes Keycloak OIDC,
+PKCE, JWT authentication, RBAC, PostgreSQL row-level security,
+restricted runtime database access and OPA authorization.
+
+Verification: 96 automated tests passed, together with live
+assessor authentication and authenticated OPA outage recovery.
+
+See [Phase 03 completion report](docs/phase03-completion.md)
+for implementation status and remaining limitations.
+
+Official certification remains disabled.

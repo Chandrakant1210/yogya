@@ -5,8 +5,17 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app.core.auth import AUDIT_ROLES, READ_ROLES, Identity
+from app.core.policy import require_action
 from app.db.session import get_db
-from app.models.domain import AssessmentSession, AuditEvent, EvidenceRecord, TradePackage, Worker
+from app.models.domain import (
+    AssessmentAccess,
+    AssessmentSession,
+    AuditEvent,
+    EvidenceRecord,
+    TradePackage,
+    Worker,
+)
 from app.schemas.domain import (
     AssessmentCreate,
     AssessmentRead,
@@ -22,24 +31,42 @@ router = APIRouter(
 )
 
 
-def require_session(db, session_id):
+def require_session(db, session_id, identity: Identity, *, owner_only=False, audit_only=False):
     session = db.get(AssessmentSession, session_id)
-
     if session is None:
         raise HTTPException(404, "Assessment not found")
 
-    return session
+    if not audit_only and "worker" in identity.roles:
+        worker = db.get(Worker, session.worker_id)
+        if worker is not None and worker.identity_subject == identity.subject:
+            return session
+
+    if not owner_only:
+        grant_roles = identity.roles & AUDIT_ROLES
+        if grant_roles:
+            grant = db.scalar(
+                select(AssessmentAccess).where(
+                    AssessmentAccess.session_id == session_id,
+                    AssessmentAccess.subject == identity.subject,
+                    AssessmentAccess.role.in_(grant_roles),
+                )
+            )
+            if grant is not None:
+                return session
+
+    raise HTTPException(404, "Assessment not found")
 
 
 @router.post("", response_model=AssessmentRead, status_code=201)
 def create_assessment(
     data: AssessmentCreate,
+    identity: Identity = Depends(require_action("assessment.create", "worker")),
     db: Session = Depends(get_db)
 ):
     worker = db.get(Worker, data.worker_id)
     package = db.get(TradePackage, data.trade_package_id)
 
-    if worker is None:
+    if worker is None or worker.identity_subject != identity.subject:
         raise HTTPException(404, "Worker not found")
 
     if package is None:
@@ -65,7 +92,8 @@ def create_assessment(
         db,
         "demo_assessment_created",
         {"trade_package_id": str(package.id)},
-        session.id
+        session.id,
+        actor_reference=identity.subject
     )
 
     db.commit()
@@ -76,9 +104,10 @@ def create_assessment(
 @router.get("/{session_id}", response_model=AssessmentRead)
 def get_assessment(
     session_id: UUID,
+    identity: Identity = Depends(require_action("assessment.read", *READ_ROLES)),
     db: Session = Depends(get_db)
 ):
-    return require_session(db, session_id)
+    return require_session(db, session_id, identity)
 
 
 def same_evidence(existing, data):
@@ -92,9 +121,10 @@ def same_evidence(existing, data):
 def register_evidence(
     session_id: UUID,
     data: EvidenceCreate,
+    identity: Identity = Depends(require_action("evidence.create", "worker")),
     db: Session = Depends(get_db)
 ):
-    session = require_session(db, session_id)
+    session = require_session(db, session_id, identity, owner_only=True)
 
     query = select(EvidenceRecord).where(
         EvidenceRecord.session_id == session_id,
@@ -151,13 +181,15 @@ def register_evidence(
                 "evidence_id": str(evidence.id),
                 "file_verified": False
             },
-            session_id
+            session_id,
+            actor_reference=identity.subject
         )
 
         db.commit()
 
     except IntegrityError:
         db.rollback()
+        require_session(db, session_id, identity, owner_only=True)
 
         existing = db.scalar(query)
 
@@ -177,9 +209,10 @@ def register_evidence(
 )
 def list_evidence(
     session_id: UUID,
+    identity: Identity = Depends(require_action("evidence.read", *READ_ROLES)),
     db: Session = Depends(get_db)
 ):
-    require_session(db, session_id)
+    require_session(db, session_id, identity)
 
     return list(
         db.scalars(
@@ -196,9 +229,10 @@ def list_evidence(
 )
 def list_audit(
     session_id: UUID,
+    identity: Identity = Depends(require_action("audit.read", *AUDIT_ROLES)),
     db: Session = Depends(get_db)
 ):
-    require_session(db, session_id)
+    require_session(db, session_id, identity, audit_only=True)
 
     return list(
         db.scalars(

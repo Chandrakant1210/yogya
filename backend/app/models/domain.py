@@ -72,6 +72,11 @@ class TradePackage(Base):
 class Worker(Base):
     __tablename__ = "workers"
 
+    __table_args__ = (UniqueConstraint("identity_subject", name="uq_workers_identity_subject"),)
+
+    # Legacy demo workers remain unbound until explicitly reviewed.
+    identity_subject: Mapped[str | None] = mapped_column(String(100), nullable=True)
+
     id: Mapped[uuid.UUID] = mapped_column(
         Uuid,
         primary_key=True,
@@ -140,6 +145,24 @@ class AssessmentSession(Base):
         DateTime(timezone=True),
         server_default=func.now()
     )
+
+
+class AssessmentAccess(Base):
+    __tablename__ = "assessment_access"
+
+    __table_args__ = (
+        CheckConstraint(
+            "role IN ('assessor', 'senior_assessor', 'auditor')",
+            name="ck_assessment_access_role",
+        ),
+    )
+
+    session_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("assessment_sessions.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
+    subject: Mapped[str] = mapped_column(String(100), primary_key=True)
+    role: Mapped[str] = mapped_column(String(30), primary_key=True)
 
 
 class EvidenceRecord(Base):

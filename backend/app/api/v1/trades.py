@@ -2,11 +2,17 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core.auth import ALL_ROLES
+from app.core.policy import require_action
 from app.db.session import get_db
 from app.models.domain import TradePackage
 from app.schemas.domain import TradeDetail, TradeRead
 
-router = APIRouter(prefix="/trades", tags=["Trades"])
+router = APIRouter(
+    prefix="/trades",
+    tags=["Trades"],
+    dependencies=[Depends(require_action("trade.read", *ALL_ROLES))],
+)
 
 
 @router.get("", response_model=list[TradeRead])

@@ -18,7 +18,15 @@ class Settings(BaseSettings):
         repr=False
     )
 
+    runtime_database_url: str | None = Field(default=None, repr=False)
+
     certification_enabled: bool = False
+
+    oidc_issuer: str = "http://localhost:8081/realms/yogya"
+    oidc_audience: str = "yogya-api"
+
+    opa_url: str = "http://127.0.0.1:8181"
+    opa_token: str | None = Field(default=None, repr=False)
 
     trade_packages_dir: Path = (
         REPOSITORY_ROOT / "trade-packages"

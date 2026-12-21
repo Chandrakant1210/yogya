@@ -7,3 +7,7 @@ psycopg[binary]==3.3.10
 alembic==1.20.1
 pgvector==0.5.1
 jsonschema==4.26.0
+PyJWT[crypto]==2.15.1
+cryptography==51.0.1
+
+httpx==0.29.0
